@@ -1,0 +1,408 @@
+/* ========================================
+   CSS ULTRA RESPONSIVO - Automático
+   Fluido para TODOS os tamanhos de tela
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #26D465 0%, #1fa852 100%);
+    font-family: 'Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efeito de Grid Tecnológico no Fundo */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: clamp(30px, 5vw, 50px) clamp(30px, 5vw, 50px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========== HEADER - Lado Esquerdo ========== */
+header {
+    padding: clamp(2rem, 5vw, 6rem) clamp(1rem, 4vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.logo {
+    width: 100%;
+    max-width: clamp(120px, 20vw, 280px);
+    height: auto;
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.2));
+    animation: fadeInDown 0.8s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.text1 {
+    font-size: clamp(1.5rem, 4vw + 0.5rem, 4rem);
+    color: white;
+    font-weight: bold;
+    margin-bottom: clamp(0.8rem, 2vw, 1.5rem);
+    line-height: 1.2;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    animation: fadeIn 1s ease 0.2s backwards;
+    padding: 0 1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.text2 {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: clamp(0.9rem, 2vw + 0.3rem, 1.5rem);
+    font-weight: 500;
+    max-width: min(90%, 500px);
+    line-height: 1.6;
+    animation: fadeIn 1s ease 0.4s backwards;
+    padding: 0 1rem;
+}
+
+/* ========== SECTION - Card de Login ========== */
+section {
+    background-color: transparent;
+    width: 100%;
+    padding: clamp(1.5rem, 4vw, 6rem) clamp(1rem, 3vw, 5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== CARD GLASSMORPHISM ========== */
+.box {
+    width: min(95%, 560px);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 4rem);
+    border-radius: clamp(18px, 3vw, 28px);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(255, 255, 255, 0.3);
+    animation: slideUp 0.8s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.areatext {
+    background-color: transparent;
+}
+
+/* ========== LOGIN HEADER ========== */
+#areatext {
+    color: #000000;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+
+.textlogin {
+    font-size: clamp(1.4rem, 3vw + 0.3rem, 2.2rem);
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+}
+
+/* ========== FORMULÁRIO ========== */
+.email {
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.emailform {
+    width: 100%;
+    padding: clamp(0.85rem, 2vw, 1.2rem) clamp(1rem, 2vw, 1.3rem);
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    background-color: #f8faf9;
+    border: 2px solid #e5e7eb;
+    border-radius: clamp(10px, 2vw, 14px);
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.emailform:hover {
+    border-color: #26D465;
+    background-color: #fff;
+}
+
+.emailform:focus {
+    outline: none;
+    border-color: #26D465;
+    background-color: #fff;
+    box-shadow: 
+        0 0 0 4px rgba(38, 212, 101, 0.1),
+        0 4px 12px rgba(38, 212, 101, 0.15);
+    transform: translateY(-2px);
+}
+
+.senha {
+    font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.senhaform {
+    width: 100%;
+    padding: clamp(0.85rem, 2vw, 1.2rem) clamp(1rem, 2vw, 1.3rem);
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    background-color: #f8faf9;
+    border: 2px solid #e5e7eb;
+    border-radius: clamp(10px, 2vw, 14px);
+    margin-bottom: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.senhaform:hover {
+    border-color: #26D465;
+    background-color: #fff;
+}
+
+.senhaform:focus {
+    outline: none;
+    border-color: #26D465;
+    background-color: #fff;
+    box-shadow: 
+        0 0 0 4px rgba(38, 212, 101, 0.1),
+        0 4px 12px rgba(38, 212, 101, 0.15);
+    transform: translateY(-2px);
+}
+
+.linkescsenha {
+    display: block;
+    text-align: right;
+    font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+    color: #26D465;
+    text-decoration: none;
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.linkescsenha:hover {
+    color: #1fa852;
+    text-decoration: underline;
+}
+
+/* ========== BOTÃO MODERNO ========== */
+.botaoform {
+    width: 100%;
+    padding: clamp(0.9rem, 2.5vw, 1.3rem);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #26D465 0%, #1fa852 100%);
+    border: none;
+    border-radius: clamp(10px, 2vw, 14px);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(38, 212, 101, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.botaoform::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.botaoform:hover::before {
+    left: 100%;
+}
+
+.botaoform:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(38, 212, 101, 0.4);
+}
+
+.botaoform:active {
+    transform: translateY(-1px);
+}
+
+::placeholder {
+    color: #9ca3af;
+    font-size: clamp(0.85rem, 1.6vw, 1rem);
+}
+
+/* ========== FOOTER ========== */
+footer {
+    text-align: center;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(0.85rem, 1.6vw, 1rem);
+    position: relative;
+    z-index: 1;
+}
+
+.linkcad {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.linkcad:hover {
+    border-bottom-color: #ffffff;
+}
+
+/* ========================================
+   MEDIA QUERIES - Layout Split Screen
+   ======================================== */
+
+/* Tablets em paisagem e Desktop */
+@media (min-width: 768px) and (orientation: landscape) {
+    body {
+        flex-direction: row;
+    }
+
+    header {
+        width: 50%;
+        min-height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    section {
+        width: 50%;
+        min-height: 100vh;
+        background: rgba(255, 255, 255, 0.05);
+    }
+}
+
+/* Layout vertical para tablets em retrato */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+    body {
+        flex-direction: column;
+    }
+
+    header {
+        width: 100%;
+        min-height: auto;
+    }
+
+    section {
+        width: 100%;
+        flex: 1;
+    }
+}
+
+/* Mobile - Layout vertical */
+@media (max-width: 767px) {
+    body {
+        background: linear-gradient(to bottom, #26D465 0%, #1fa852 45%, #f8faf9 45%, #f8faf9 100%);
+    }
+
+    section {
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 2rem);
+    }
+
+    .box {
+        margin: 0 auto;
+        width: min(92%, 500px);
+    }
+
+    footer {
+        background: #f8faf9;
+        color: #666;
+    }
+
+    .linkcad {
+        color: #26D465;
+    }
+
+    .linkcad:hover {
+        border-bottom-color: #26D465;
+    }
+}
+
+/* Ajustes para telas muito largas */
+@media (min-width: 1920px) {
+    .box {
+        max-width: 600px;
+    }
+
+    .text1 {
+        max-width: 600px;
+    }
+
+    .text2 {
+        max-width: 550px;
+    }
+}
+
+/* Ajustes para telas muito pequenas */
+@media (max-width: 360px) {
+    .box {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .textlogin {
+        font-size: 1.3rem;
+    }
+}
